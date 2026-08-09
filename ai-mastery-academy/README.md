@@ -13,6 +13,29 @@ A beautiful, interactive 30-day web app to learn AI engineering from zero to pro
 - **Progress tracking** with achievements, skills tracker, and notes (saved in localStorage)
 - **Beautiful dark UI** with animations, gradients, and responsive design
 
+## Living Syllabus (Automated)
+
+The curriculum updates itself daily via GitHub Actions — **no human in the loop**.
+
+- **Schedule:** Every day at 6:00 AM UTC
+- **Workflow:** `.github/workflows/morning-syllabus-check.yml`
+- **Script:** `scripts/morning-check/run.mjs`
+- **Output:** Morning briefs appear on the Updates page
+
+### Optional: smarter briefs
+
+Add `OPENAI_API_KEY` to GitHub repo Secrets → Settings → Secrets → Actions.
+The bot will use GPT-4o-mini to write teacher-quality summaries.
+
+### Manual test
+
+```bash
+node scripts/morning-check/run.mjs
+FORCE_MORNING_CHECK=1 node scripts/morning-check/run.mjs
+```
+
+See `.cursor/automations/morning-syllabus-check.md` for Cursor Automation setup (backup).
+
 ## Quick Start
 
 ```bash

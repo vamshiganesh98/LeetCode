@@ -117,7 +117,7 @@ export function HomePage({ completionPercent, completedCount, lastVisited, hasNe
       </section>
 
       {/* Latest Update Banner */}
-      {hasNewUpdates && (
+      {hasNewUpdates && latestUpdate && (
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-4 relative z-10">
           <Link
             to="/updates"

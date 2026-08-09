@@ -38,8 +38,9 @@ export function UpdatesPage({ lastSeenUpdateId, markUpdatesSeen }: UpdatesPagePr
           </div>
         </div>
         <p className="text-gray-400 max-w-2xl">
-          Your curriculum stays current. Each morning, your AI teacher scans for new frameworks,
-          spec changes, industry shifts, and production best practices — then updates your lessons.
+          Your curriculum stays current — <strong className="text-gray-300">fully automated</strong>.
+          Every day at 6 AM UTC, a bot scans AI blogs, GitHub releases, and industry sources,
+          then publishes a morning brief here. No human in the loop.
         </p>
       </div>
 
@@ -48,11 +49,12 @@ export function UpdatesPage({ lastSeenUpdateId, markUpdatesSeen }: UpdatesPagePr
         <div className="flex items-start gap-3">
           <RefreshCw size={20} className="text-indigo-400 shrink-0 mt-0.5" />
           <div>
-            <h3 className="font-bold text-white text-sm mb-1">How Daily Updates Work</h3>
+            <h3 className="font-bold text-white text-sm mb-1">Fully Automated — Zero Human in the Loop</h3>
             <p className="text-sm text-gray-400 leading-relaxed">
-              Every morning, your teacher runs a full check: new AI papers, framework releases,
-              spec changes (like MCP 2026), production patterns, and industry reports.
-              Anything that affects your learning gets added here and woven into your lessons.
+              GitHub Actions runs <code className="text-indigo-300 text-xs">scripts/morning-check/run.mjs</code> daily
+              at 6 AM UTC. It scans RSS feeds and GitHub releases, filters for AI engineering relevance,
+              writes a morning brief to your Updates page, and auto-commits. Optional: add
+              <code className="text-indigo-300 text-xs"> OPENAI_API_KEY</code> to GitHub Secrets for AI-written summaries.
             </p>
           </div>
         </div>

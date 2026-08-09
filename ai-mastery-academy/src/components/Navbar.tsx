@@ -18,7 +18,7 @@ export function Navbar({
   lastSeenUpdateId: string | null
 }) {
   const location = useLocation()
-  const hasNewUpdates = latestUpdate && lastSeenUpdateId !== latestUpdate.id
+  const hasNewUpdates = latestUpdate ? lastSeenUpdateId !== latestUpdate.id : false
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 glass border-b border-white/5">

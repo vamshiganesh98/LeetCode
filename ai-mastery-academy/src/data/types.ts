@@ -24,6 +24,18 @@ export interface Resource {
   type: 'article' | 'video' | 'docs' | 'tool'
 }
 
+export interface SyllabusUpdate {
+  id: string
+  date: string
+  title: string
+  summary: string
+  type: 'new-lesson' | 'lesson-update' | 'industry-news' | 'resource' | 'morning-brief'
+  affectedLessons?: number[]
+  highlights: string[]
+  sources: { title: string; url: string }[]
+  teacherNote: string
+}
+
 export interface Lesson {
   day: number
   title: string

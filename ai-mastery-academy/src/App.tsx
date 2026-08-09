@@ -37,7 +37,7 @@ function App() {
                   completionPercent={completionPercent}
                   completedCount={progress.completedDays.length}
                   lastVisited={progress.lastVisited}
-                  hasNewUpdates={lastSeenUpdateId !== latestUpdate.id}
+                  hasNewUpdates={lastSeenUpdateId !== (latestUpdate?.id ?? '')}
                 />
               }
             />
