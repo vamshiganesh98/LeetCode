@@ -32,6 +32,11 @@ export function LessonCard({ lesson, isComplete, weekColor }: LessonCardProps) {
               Project
             </span>
           )}
+          {lesson.week === 5 && (
+            <span className="px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-500/90 text-white">
+              📡 New
+            </span>
+          )}
         </div>
         {isComplete && (
           <div className="absolute top-3 right-3">

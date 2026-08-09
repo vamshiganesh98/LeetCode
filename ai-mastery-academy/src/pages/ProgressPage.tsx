@@ -3,7 +3,7 @@ import {
   Trophy, Calendar, Target, RotateCcw, CheckCircle2,
   BarChart3, Award, Flame
 } from 'lucide-react'
-import { allLessons, weeks, skills } from '../data'
+import { allLessons, weeks, skills, TOTAL_LESSONS } from '../data'
 import type { ProgressData } from '../hooks/useProgress'
 
 interface ProgressPageProps {
@@ -29,7 +29,7 @@ export function ProgressPage({ progress, completionPercent, resetProgress, isCom
     { id: 'week1', title: 'Foundation Builder', desc: 'Complete Week 1', earned: [1,2,3,4,5,6,7].every(isComplete), icon: '🧠' },
     { id: 'week2', title: 'LLM Builder', desc: 'Complete Week 2', earned: [8,9,10,11,12,13,14].every(isComplete), icon: '⚡' },
     { id: 'week3', title: 'Agent Architect', desc: 'Complete Week 3', earned: [15,16,17,18,19,20,21].every(isComplete), icon: '🤖' },
-    { id: 'graduate', title: 'AI Engineer', desc: 'Complete all 30 days', earned: completionPercent === 100, icon: '🎓' },
+    { id: 'graduate', title: 'AI Engineer', desc: `Complete all ${TOTAL_LESSONS} days`, earned: completionPercent === 100, icon: '🎓' },
     { id: 'quiz', title: 'Quiz Master', desc: 'Score 90%+ on any quiz', earned: Object.values(progress.quizScores).some(s => s >= 90), icon: '🏆' },
     { id: 'project', title: 'Builder', desc: 'Complete a capstone project', earned: completedProjects > 0, icon: '🚀' },
     { id: 'streak', title: 'On Fire', desc: 'Complete 7 days in a row', earned: progress.completedDays.length >= 7, icon: '🔥' },
@@ -49,7 +49,7 @@ export function ProgressPage({ progress, completionPercent, resetProgress, isCom
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
         {[
           { label: 'Completion', value: `${completionPercent}%`, icon: Target, color: 'text-indigo-400' },
-          { label: 'Days Done', value: `${progress.completedDays.length}/30`, icon: CheckCircle2, color: 'text-emerald-400' },
+          { label: 'Days Done', value: `${progress.completedDays.length}/${TOTAL_LESSONS}`, icon: CheckCircle2, color: 'text-emerald-400' },
           { label: 'Projects', value: `${completedProjects}/4`, icon: Trophy, color: 'text-amber-400' },
           { label: 'Avg Quiz', value: quizDays > 0 ? `${avgQuizScore}%` : '—', icon: Award, color: 'text-violet-400' },
         ].map(stat => (

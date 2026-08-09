@@ -60,15 +60,19 @@ export const weeks: WeekInfo[] = [
   { week: 2, title: 'Building with LLMs', subtitle: 'Practical AI Applications', color: 'from-violet-500 to-purple-600', icon: '⚡' },
   { week: 3, title: 'Agents', subtitle: 'Autonomous AI Systems', color: 'from-cyan-500 to-blue-600', icon: '🤖' },
   { week: 4, title: 'Production & Mastery', subtitle: 'Ship Like a Pro', color: 'from-emerald-500 to-teal-600', icon: '🚀' },
+  { week: 5, title: 'Living Syllabus', subtitle: 'Updated as the field evolves', color: 'from-rose-500 to-orange-600', icon: '📡' },
 ]
 
 export const skills = [
   { name: 'LLM Fundamentals', category: 'Core' },
   { name: 'Prompt Engineering', category: 'Core' },
+  { name: 'Context Engineering', category: 'Core' },
   { name: 'RAG Pipelines', category: 'Building' },
   { name: 'Vector Databases', category: 'Building' },
   { name: 'Function Calling', category: 'Agents' },
   { name: 'Agent Architecture', category: 'Agents' },
+  { name: 'Harness Engineering', category: 'Agents' },
+  { name: 'Loop Engineering', category: 'Agents' },
   { name: 'LangChain / LangGraph', category: 'Frameworks' },
   { name: 'MCP Protocol', category: 'Frameworks' },
   { name: 'Evaluation & Testing', category: 'Production' },

@@ -41,4 +41,8 @@ export const glossary: GlossaryTerm[] = [
   { term: 'Streaming', definition: 'Receiving LLM tokens as they\'re generated rather than waiting for the complete response. Essential for chat UX.', category: 'Building', relatedLesson: 6 },
   { term: 'HNSW', definition: 'Hierarchical Navigable Small World — approximate nearest neighbor algorithm used in vector databases.', category: 'Building', relatedLesson: 9 },
   { term: 'CrewAI', definition: 'Multi-agent framework where agents with roles and goals collaborate on tasks.', category: 'Frameworks', relatedLesson: 16 },
+  { term: 'Harness Engineering', definition: 'Designing the execution environment around an AI model: sandbox, tools, verification loops, guardrails, and observability. Agent = Model + Harness.', category: 'Agents', relatedLesson: 31 },
+  { term: 'Loop Engineering', definition: 'Designing when an agent continues, retries, escalates, or stops. Includes max iterations, cost budgets, and termination conditions.', category: 'Agents', relatedLesson: 31 },
+  { term: 'Context Engineering', definition: 'Managing what information enters the LLM context window: retrieval, compaction, resets, static vs dynamic context. Critical for production agents.', category: 'Core', relatedLesson: 31 },
+  { term: 'Trajectory Evaluation', definition: 'Testing an agent\'s full multi-step path (tools called, order, outcomes) rather than just the final output.', category: 'Production', relatedLesson: 31 },
 ]

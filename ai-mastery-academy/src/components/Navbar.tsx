@@ -1,15 +1,24 @@
 import { Link, useLocation } from 'react-router-dom'
-import { Brain, BookOpen, GraduationCap, Library, BarChart3 } from 'lucide-react'
+import { Brain, BookOpen, GraduationCap, Library, BarChart3, Newspaper } from 'lucide-react'
+import { latestUpdate } from '../data/syllabus-updates'
 
 const navItems = [
   { path: '/', label: 'Home', icon: Brain },
   { path: '/curriculum', label: 'Curriculum', icon: BookOpen },
+  { path: '/updates', label: 'Updates', icon: Newspaper, showBadge: true },
   { path: '/glossary', label: 'Glossary', icon: Library },
   { path: '/progress', label: 'Progress', icon: BarChart3 },
 ]
 
-export function Navbar({ completionPercent }: { completionPercent: number }) {
+export function Navbar({
+  completionPercent,
+  lastSeenUpdateId,
+}: {
+  completionPercent: number
+  lastSeenUpdateId: string | null
+}) {
   const location = useLocation()
+  const hasNewUpdates = latestUpdate && lastSeenUpdateId !== latestUpdate.id
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 glass border-b border-white/5">
@@ -26,14 +35,14 @@ export function Navbar({ completionPercent }: { completionPercent: number }) {
           </Link>
 
           <div className="flex items-center gap-1">
-            {navItems.map(({ path, label, icon: Icon }) => {
+            {navItems.map(({ path, label, icon: Icon, showBadge }) => {
               const active = location.pathname === path ||
                 (path === '/curriculum' && location.pathname.startsWith('/lesson'))
               return (
                 <Link
                   key={path}
                   to={path}
-                  className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium transition-all ${
+                  className={`relative flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium transition-all ${
                     active
                       ? 'bg-indigo-500/20 text-indigo-300'
                       : 'text-gray-400 hover:text-white hover:bg-white/5'
@@ -41,6 +50,9 @@ export function Navbar({ completionPercent }: { completionPercent: number }) {
                 >
                   <Icon size={16} />
                   <span className="hidden md:inline">{label}</span>
+                  {showBadge && hasNewUpdates && (
+                    <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
+                  )}
                 </Link>
               )
             })}

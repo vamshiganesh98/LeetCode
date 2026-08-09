@@ -1,6 +1,8 @@
 import { useState, useEffect, useCallback } from 'react'
+import { TOTAL_LESSONS } from '../data'
 
 const STORAGE_KEY = 'ai-mastery-progress'
+const UPDATES_SEEN_KEY = 'ai-mastery-updates-seen'
 
 export interface ProgressData {
   completedDays: number[]
@@ -25,6 +27,14 @@ export function useProgress() {
       return stored ? { ...defaultProgress, ...JSON.parse(stored) } : defaultProgress
     } catch {
       return defaultProgress
+    }
+  })
+
+  const [lastSeenUpdateId, setLastSeenUpdateId] = useState<string | null>(() => {
+    try {
+      return localStorage.getItem(UPDATES_SEEN_KEY)
+    } catch {
+      return null
     }
   })
 
@@ -71,7 +81,12 @@ export function useProgress() {
     localStorage.removeItem(STORAGE_KEY)
   }, [])
 
-  const completionPercent = Math.round((progress.completedDays.length / 30) * 100)
+  const markUpdatesSeen = useCallback((updateId: string) => {
+    setLastSeenUpdateId(updateId)
+    localStorage.setItem(UPDATES_SEEN_KEY, updateId)
+  }, [])
+
+  const completionPercent = Math.round((progress.completedDays.length / TOTAL_LESSONS) * 100)
 
   return {
     progress,
@@ -83,5 +98,7 @@ export function useProgress() {
     resetProgress,
     completionPercent,
     isComplete: (day: number) => progress.completedDays.includes(day),
+    lastSeenUpdateId,
+    markUpdatesSeen,
   }
 }

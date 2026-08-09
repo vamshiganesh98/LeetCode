@@ -5,12 +5,14 @@ import {
   Code2, Database, Shield, Target, Sparkles, ChevronRight
 } from 'lucide-react'
 import { weeks, skills } from '../data/types'
-import { allLessons } from '../data'
+import { allLessons, TOTAL_LESSONS } from '../data'
+import { latestUpdate } from '../data/syllabus-updates'
 
 interface HomePageProps {
   completionPercent: number
   completedCount: number
   lastVisited: number
+  hasNewUpdates?: boolean
 }
 
 const fadeUp = {
@@ -27,7 +29,7 @@ const features = [
   { icon: Target, title: 'Quizzes & Projects', desc: 'Test your knowledge daily. 4 capstone projects for your portfolio' },
 ]
 
-export function HomePage({ completionPercent, completedCount, lastVisited }: HomePageProps) {
+export function HomePage({ completionPercent, completedCount, lastVisited, hasNewUpdates }: HomePageProps) {
   const continueLesson = allLessons.find(l => l.day === lastVisited)
 
   return (
@@ -100,7 +102,7 @@ export function HomePage({ completionPercent, completedCount, lastVisited }: Hom
             className="flex flex-wrap gap-8 mt-16"
           >
             {[
-              { value: '30', label: 'Days of Learning' },
+              { value: `${allLessons.length}`, label: 'Days of Learning' },
               { value: '4', label: 'Capstone Projects' },
               { value: '35+', label: 'Glossary Terms' },
               { value: '12', label: 'Core Skills' },
@@ -113,6 +115,31 @@ export function HomePage({ completionPercent, completedCount, lastVisited }: Hom
           </motion.div>
         </div>
       </section>
+
+      {/* Latest Update Banner */}
+      {hasNewUpdates && (
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-4 relative z-10">
+          <Link
+            to="/updates"
+            className="block p-5 rounded-2xl border border-amber-500/30 bg-gradient-to-r from-amber-500/10 to-orange-500/10 hover:border-amber-500/50 transition-all group"
+          >
+            <div className="flex items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <span className="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-500/20 text-amber-300 animate-pulse">
+                  NEW UPDATE
+                </span>
+                <div>
+                  <p className="text-sm font-bold text-white group-hover:text-amber-200 transition-colors">
+                    {latestUpdate.title}
+                  </p>
+                  <p className="text-xs text-gray-400 mt-0.5 line-clamp-1">{latestUpdate.summary}</p>
+                </div>
+              </div>
+              <ChevronRight className="text-amber-400 shrink-0 group-hover:translate-x-1 transition-transform" />
+            </div>
+          </Link>
+        </section>
+      )}
 
       {/* Continue Learning Banner */}
       {completedCount > 0 && continueLesson && (
@@ -135,7 +162,7 @@ export function HomePage({ completionPercent, completedCount, lastVisited }: Hom
               </div>
               <div className="flex items-center gap-3">
                 <div className="hidden sm:block text-right">
-                  <p className="text-sm text-gray-400">{completedCount}/30 completed</p>
+                  <p className="text-sm text-gray-400">{completedCount}/{TOTAL_LESSONS} completed</p>
                   <div className="w-32 h-1.5 bg-gray-800 rounded-full mt-1 overflow-hidden">
                     <div
                       className="h-full bg-gradient-to-r from-indigo-500 to-cyan-500 rounded-full"

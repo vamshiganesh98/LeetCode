@@ -297,6 +297,7 @@ This can cut agent execution time in half.`,
       'Know the MCP architecture: hosts, clients, servers',
       'Use existing MCP servers (filesystem, GitHub, databases)',
       'Understand how MCP relates to function calling',
+      'Know the 2026 stateless MCP spec and what changed',
       'See MCP in action with Cursor and Claude Desktop',
     ],
     keyConcepts: [
@@ -313,6 +314,10 @@ This can cut agent execution time in half.`,
         title: 'MCP Clients',
         description: 'AI applications that connect to MCP servers. Cursor, Claude Desktop, and custom agents can all be MCP clients.',
       },
+      {
+        title: '2026 Stateless MCP (Updated)',
+        description: 'The 2026-07-28 spec removed session IDs and transport-level state. MCP is now stateless HTTP — scales on any load balancer without sticky sessions. Long-running tasks use the Tasks extension with explicit handles.',
+      },
     ],
     deepDive: `**MCP vs Function Calling:**
 
@@ -323,12 +328,22 @@ MCP servers expose tools using the protocol.
 MCP clients (your agent) discover and call those tools.
 Under the hood, it still uses function calling.
 
+**🆕 MCP 2026 Update (Living Syllabus — Aug 9, 2026):**
+- Protocol is now **stateless by default** — no Mcp-Session-Id header
+- Scales on ordinary HTTP load balancers (no sticky sessions)
+- GitHub MCP Server already removed Redis session storage
+- New **Tasks extension** for async long-running operations
+- Tool results can include ttlMs caching (like HTTP Cache-Control)
+- Use Streamable HTTP for production; stdio only for local dev
+
 **Popular MCP servers:**
 - @modelcontextprotocol/server-filesystem
 - @modelcontextprotocol/server-github
 - @modelcontextprotocol/server-postgres
 - @modelcontextprotocol/server-slack
-- @modelcontextprotocol/server-puppeteer (web browsing)`,
+- @modelcontextprotocol/server-puppeteer (web browsing)
+
+**Production tip:** Reuse MCP clients at process startup — don't spawn a new connection per tool call.`,
     quiz: [
       {
         question: 'What problem does MCP solve?',
@@ -345,11 +360,13 @@ Under the hood, it still uses function calling.
     resources: [
       { title: 'MCP Specification', url: 'https://modelcontextprotocol.io/', type: 'docs' },
       { title: 'MCP Server Registry', url: 'https://github.com/modelcontextprotocol/servers', type: 'tool' },
+      { title: 'MCP Stateless Updates 2026 — Google', url: 'https://developers.googleblog.com/scaling-ai-agent-infrastructure-with-the-mcp-stateless-updates/', type: 'article' },
     ],
     proTips: [
       'MCP is becoming the standard — learn it now.',
       'You can build custom MCP servers for your internal tools.',
       'Cursor uses MCP — you\'re using it right now!',
+      'For production: use Streamable HTTP, reuse clients at startup, disable session IDs.',
     ],
     commonMistakes: [
       'Confusing MCP with function calling — MCP is the protocol, function calling is the mechanism.',
